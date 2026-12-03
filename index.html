@@ -1,0 +1,2023 @@
+
+DSE_Chemistry_Chapter_9.html
+100%
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Chapter 9: Structures and Properties of Substances</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --input-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #eaf1f4;
+      --tertiary: #785008;
+      --tertiary-tint: #f5e6c4;
+      --error: #b42318;
+      --error-tint: #fdecec;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;       /* petrol slate: giant ionic */
+      --data-2: #d99000;       /* dossier gold: simple molecular */
+      --data-3: #2b6e52;       /* civic pine: giant metallic */
+      --data-4: #b84a39;       /* brick red: giant covalent */
+      --data-context: #c4bfb2; /* context & gridlines */
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-tint: #e8f3ee;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --hairline-rule: 1px solid var(--outline-variant);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Scientific subscripts & superscripts */
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      font-weight: inherit;
+    }
+    sup { top: -0.45em; }
+    sub { bottom: -0.22em; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Prose reading width */
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    /* Briefing Dossier Section Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Typography */
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 22ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 34ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 58ch;
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Cards & Callouts */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Buttons & Interactive Chips */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--input-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+      letter-spacing: 0.03em;
+    }
+    .tag-ionic { background: var(--secondary-tint); color: var(--secondary); }
+    .tag-metallic { background: var(--positive-tint); color: var(--positive); }
+    .tag-covalent { background: var(--error-tint); color: var(--error); }
+    .tag-molecular { background: var(--tertiary-tint); color: var(--tertiary); }
+
+    /* Grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Formula Badge */
+    .chem {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.92em;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      vertical-align: bottom;
+    }
+    tbody td, tbody th {
+      padding: var(--space-md);
+      border-bottom: var(--hairline-rule);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tbody th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td, tbody tr:last-child th {
+      border-bottom: none;
+    }
+    tbody tr.is-highlighted {
+      background: var(--secondary-tint);
+    }
+    .num-col {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Classification Interactive Cards */
+    .taxonomy-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .taxonomy-card.is-dimmed {
+      opacity: 0.35;
+    }
+    .taxonomy-card.is-focused {
+      box-shadow: inset 4px 0 0 var(--primary-container);
+    }
+
+    /* Archetype Lab Blocks */
+    .archetype-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .archetype-block + .archetype-block {
+      margin-top: var(--space-lg);
+    }
+    .svg-stage {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .stage-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--hairline-rule);
+      padding-top: var(--space-sm);
+      min-height: 3.2em;
+    }
+    .prop-list {
+      margin: var(--space-md) 0 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .prop-list li {
+      font-size: 0.9375rem;
+      padding-left: var(--space-md);
+      position: relative;
+      color: var(--on-surface);
+    }
+    .prop-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 6px;
+      height: 2px;
+      background: var(--secondary);
+    }
+
+    /* SVG shared classes (no hex in body) */
+    .svg-bond-covalent { stroke: var(--on-surface); stroke-width: 3.5; stroke-linecap: round; }
+    .svg-bond-weak { stroke: var(--data-2); stroke-width: 2; stroke-dasharray: 4 4; }
+    .svg-atom-c { fill: var(--data-4); stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-atom-h { fill: var(--surface-container-low); stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-atom-i { fill: var(--data-2); stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-ion-pos { fill: var(--data-1); stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-ion-neg { fill: var(--data-3); stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-ion-cs { fill: var(--tertiary); stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-metal-ion { fill: var(--data-3); stroke: var(--on-surface); stroke-width: 1.5; }
+    .svg-electron { fill: var(--primary-container); stroke: var(--on-surface); stroke-width: 1; }
+    .svg-label { font-family: var(--font-label); font-size: 12px; fill: var(--on-surface); font-weight: 600; }
+    .svg-label-inv { font-family: var(--font-label); font-size: 11px; fill: var(--on-primary); font-weight: 600; }
+    .svg-label-muted { font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant); }
+    .svg-gridline { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+    .svg-axis { stroke: var(--outline); stroke-width: 1.5; }
+
+    /* Flowchart Nodes */
+    .flow-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .flow-step {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .flow-step.is-active {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--primary-container);
+    }
+    .flow-step.is-passed {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--secondary);
+    }
+    .flow-step.is-dimmed {
+      opacity: 0.45;
+    }
+    .flow-outcome {
+      border-top: var(--section-rule);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      margin-top: var(--space-md);
+    }
+
+    /* Inputs & Form controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .select-input {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border: 1px solid var(--input-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    /* Quiz Options */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      text-align: left;
+      justify-content: flex-start;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .two-col,
+      .asymmetric-split,
+      .archetype-block {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .figure-card,
+      .archetype-block,
+      .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & CARBON PARADOX -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">Chapter 09</span>
+        <span class="dossier-meta">Structures &amp; Properties of Substances · From Bonding to Physical Behaviour</span>
+      </div>
+      <h1 class="hero-title">How Atomic Architecture Governs Matter</h1>
+      <p class="standfirst">
+        Diamond and graphite are both pure carbon, yet one scratches steel while the other smudges paper and conducts electricity. Every physical property of a substance traces back to what its constituent particles are and how they are arranged.
+      </p>
+
+      <div class="two-col">
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+            <span class="index-num">01 · DIAMOND</span>
+            <span class="tag tag-covalent">Giant Covalent · Insulator</span>
+          </div>
+          <h2 class="sub-heading">Carbon (<span class="chem">C</span>) in a 3D Tetrahedral Network</h2>
+          <p class="prose">
+            Each carbon atom forms four strong covalent bonds with neighbouring carbon atoms in three dimensions. There are no free-moving electrons or weak planes, producing a transparent, shiny, exceptionally hard solid that does not conduct electricity.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+            <span class="index-num">02 · GRAPHITE</span>
+            <span class="tag tag-covalent">Giant Covalent · Conductor</span>
+          </div>
+          <h2 class="sub-heading">Carbon (<span class="chem">C</span>) in Layered Hexagonal Sheets</h2>
+          <p class="prose">
+            Each carbon atom bonds covalently to only three others within flat hexagonal layers. Weak forces between layers let sheets slide apart (giving a soft, slippery feel), while one delocalised electron per atom carries electric current along the layers.
+          </p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 9.1: CLASSIFICATION -->
+    <section aria-labelledby="sec-9-1">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Section 9.1</span>
+        <span class="dossier-meta">Classification of Substances · Figure 9.2</span>
+      </div>
+      <h2 id="sec-9-1" class="section-title">All substances exist as either molecular or giant structures under room conditions</h2>
+      <p class="prose">
+        The <strong>structure</strong> of a substance describes what its constituent particles are—atoms, discrete molecules, or ions—and how those particles are packed together. Filter the taxonomy below to compare how non-metals, metals, covalent compounds, and ionic compounds map onto five structural classes.
+      </p>
+
+      <div class="btn-row" style="margin: var(--space-md) 0 var(--space-lg) 0;" role="group" aria-label="Filter structural taxonomy">
+        <button type="button" class="btn is-active" id="tax-btn-all" onclick="filterTaxonomy('all')">All Five Classes</button>
+        <button type="button" class="btn" id="tax-btn-molecular" onclick="filterTaxonomy('molecular')">Molecular Structures</button>
+        <button type="button" class="btn" id="tax-btn-giant" onclick="filterTaxonomy('giant')">Giant Structures</button>
+      </div>
+
+      <div class="card-grid" id="taxonomy-grid">
+        <article class="taxonomy-card" data-branch="molecular">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="index-num">MOLECULAR</span>
+            <span class="tag tag-molecular">Discrete Molecules</span>
+          </div>
+          <h3 class="sub-heading">Simple Molecular Structures</h3>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            <strong>Non-metal elements:</strong> Hydrogen (<span class="chem">H<sub>2</sub></span>), iodine (<span class="chem">I<sub>2</sub></span>)<br>
+            <strong>Covalent compounds:</strong> Water (<span class="chem">H<sub>2</sub>O</span>), carbon dioxide (<span class="chem">CO<sub>2</sub></span>), ammonia (<span class="chem">NH<sub>3</sub></span>)
+          </p>
+        </article>
+
+        <article class="taxonomy-card" data-branch="molecular">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="index-num">MOLECULAR</span>
+            <span class="tag tag-molecular">Long Chains</span>
+          </div>
+          <h3 class="sub-heading">Macromolecules</h3>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            <strong>Covalent compounds:</strong> Polyethene (<span class="chem">(CH<sub>2</sub>CH<sub>2</sub>)<sub>n</sub></span>) and synthetic polymers built from long covalently bonded chains.
+          </p>
+        </article>
+
+        <article class="taxonomy-card" data-branch="giant">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="index-num">GIANT</span>
+            <span class="tag tag-covalent">Continuous Network</span>
+          </div>
+          <h3 class="sub-heading">Giant Covalent Structures</h3>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            <strong>Non-metal elements:</strong> Diamond &amp; graphite (<span class="chem">C</span>)<br>
+            <strong>Covalent compounds:</strong> Quartz / silicon dioxide (<span class="chem">SiO<sub>2</sub></span>)
+          </p>
+        </article>
+
+        <article class="taxonomy-card" data-branch="giant">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="index-num">GIANT</span>
+            <span class="tag tag-ionic">3D Ion Lattice</span>
+          </div>
+          <h3 class="sub-heading">Giant Ionic Structures</h3>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            <strong>Ionic compounds:</strong> Sodium chloride (<span class="chem">NaCl</span>), caesium chloride (<span class="chem">CsCl</span>), calcium oxide (<span class="chem">CaO</span>), potassium hydroxide (<span class="chem">KOH</span>)
+          </p>
+        </article>
+
+        <article class="taxonomy-card" data-branch="giant">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="index-num">GIANT</span>
+            <span class="tag tag-metallic">Cations + Electron Sea</span>
+          </div>
+          <h3 class="sub-heading">Giant Metallic Structures</h3>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            <strong>Metal elements:</strong> Copper (<span class="chem">Cu</span>), iron (<span class="chem">Fe</span>), magnesium (<span class="chem">Mg</span>), mercury (<span class="chem">Hg</span>)
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTIONS 9.2 - 9.5: INTERACTIVE STRUCTURAL ARCHETYPES -->
+    <section aria-labelledby="sec-9-2">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Sections 9.2–9.5</span>
+        <span class="dossier-meta">Interactive Lattice &amp; Bonding Labs · Particle Mechanics</span>
+      </div>
+      <h2 id="sec-9-2" class="section-title">Inspecting the four core structures under heat, stress, and electric current</h2>
+      <p class="prose">
+        Toggle the physical tests beside each structural diagram to see which bonds or forces yield—and which stay intact—when a substance is heated, struck, dissolved, or wired into a circuit.
+      </p>
+
+      <!-- 9.2 Simple Molecular -->
+      <article class="archetype-block" style="margin-top:var(--space-lg);">
+        <div>
+          <span class="index-num">9.2 · SIMPLE MOLECULAR</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">Strong bonds inside; weak forces between</h3>
+          <p class="prose">
+            Substances such as hydrogen (<span class="chem">H<sub>2</sub></span>), iodine (<span class="chem">I<sub>2</sub></span>), water (<span class="chem">H<sub>2</sub>O</span>), carbon dioxide (<span class="chem">CO<sub>2</sub></span>), and tetrachloromethane (<span class="chem">CCl<sub>4</sub></span>) consist of discrete molecules. Strong covalent bonds hold atoms together <em>within</em> each molecule, while much weaker van der Waals' forces attract neighbouring molecules.
+          </p>
+          <ul class="prop-list">
+            <li><strong>Low melting &amp; boiling points:</strong> Only weak intermolecular forces need to be overcome on melting or boiling.</li>
+            <li><strong>Molecular size effect:</strong> Larger molecules have stronger van der Waals' forces (explaining why <span class="chem">H<sub>2</sub></span> is a gas whereas larger <span class="chem">I<sub>2</sub></span> is a volatile solid).</li>
+            <li><strong>Solubility &amp; conductivity:</strong> Generally insoluble in water (though a few, such as <span class="chem">HCl</span>, react with water to produce conducting ions), soluble in non-aqueous solvents like <span class="chem">CCl<sub>4</sub></span>, and non-conductors of electricity.</li>
+          </ul>
+        </div>
+        <div class="svg-stage">
+          <div class="btn-row" role="group" aria-label="Simple molecular simulation controls">
+            <button type="button" class="btn is-active" id="mol-btn-solid" onclick="setMolecularState('solid')">Crystal (<span class="chem">I<sub>2</sub></span>)</button>
+            <button type="button" class="btn" id="mol-btn-heat" onclick="setMolecularState('heat')">Apply Gentle Heat</button>
+          </div>
+          <svg id="svg-molecular" viewBox="0 0 380 210" aria-hidden="true"></svg>
+          <div class="stage-caption" id="mol-caption">
+            At room temperature, discrete I₂ molecules are held in a soft solid by weak van der Waals' forces (dashed amber lines).
+          </div>
+        </div>
+      </article>
+
+      <!-- 9.3 Giant Covalent -->
+      <article class="archetype-block">
+        <div>
+          <span class="index-num">9.3 · GIANT COVALENT</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">Continuous networks with no discrete molecules</h3>
+          <p class="prose">
+            In diamond, graphite, and quartz (<span class="chem">SiO<sub>2</sub></span>), strong covalent bonds extend throughout the entire crystal. Melting requires breaking vast numbers of strong covalent bonds, giving extraordinarily high melting points and total insolubility in both water and non-aqueous solvents.
+          </p>
+          <ul class="prop-list">
+            <li><strong>Diamond (<span class="chem">C</span>):</strong> Each carbon bonds tetrahedrally to 4 neighbours; all outer electrons are localised in bonds (hard, electrical insulator).</li>
+            <li><strong>Graphite (<span class="chem">C</span>):</strong> Each carbon bonds to 3 neighbours in flat hexagonal sheets; weak van der Waals' forces link the sheets, and delocalised electrons conduct electricity along the layers.</li>
+            <li><strong>Quartz (<span class="chem">SiO<sub>2</sub></span>):</strong> Rigid 3D covalent network of silicon and oxygen atoms; very hard, melts at roughly 1610 °C, and does not conduct.</li>
+          </ul>
+        </div>
+        <div class="svg-stage">
+          <div class="btn-row" role="group" aria-label="Giant covalent allotrope selector">
+            <button type="button" class="btn is-active" id="cov-btn-diamond" onclick="setCovalentForm('diamond')">Diamond (3D Network)</button>
+            <button type="button" class="btn" id="cov-btn-graphite" onclick="setCovalentForm('graphite')">Graphite (Layers + e⁻)</button>
+          </div>
+          <svg id="svg-covalent" viewBox="0 0 380 210" aria-hidden="true"></svg>
+          <div class="stage-caption" id="cov-caption">
+            Diamond: every carbon atom forms 4 strong covalent bonds. No delocalised electrons are available to carry charge.
+          </div>
+        </div>
+      </article>
+
+      <!-- 9.4 Giant Ionic -->
+      <article class="archetype-block">
+        <div>
+          <span class="index-num">9.4 · GIANT IONIC</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">Oppositely charged ions in a 3D electrostatic lattice</h3>
+          <p class="prose">
+            When metals combine with non-metals, electron transfer forms cations and anions held by strong, non-directional ionic bonds. In sodium chloride (<span class="chem">NaCl</span>), each <span class="chem">Na<sup>+</sup></span> ion is surrounded by six <span class="chem">Cl<sup>&minus;</sup></span> ions; in caesium chloride (<span class="chem">CsCl</span>), each <span class="chem">Cs<sup>+</sup></span> ion is surrounded by eight <span class="chem">Cl<sup>&minus;</sup></span> ions.
+          </p>
+          <ul class="prop-list">
+            <li><strong>Crystalline, hard, yet brittle:</strong> Strong ionic attractions resist scratching, but stress shifts layers so ions of like charge align and repel, cleaving the crystal.</li>
+            <li><strong>Conditional conductivity:</strong> Solid <span class="chem">NaCl</span> cannot conduct because ions are locked in fixed positions; when molten or in aqueous solution, mobile ions carry current.</li>
+            <li><strong>High melting points &amp; solubility:</strong> Most dissolve in water, remain insoluble in <span class="chem">CCl<sub>4</sub></span>, and require high temperatures to melt (<span class="chem">NaCl</span> melts at 801 °C).</li>
+          </ul>
+        </div>
+        <div class="svg-stage">
+          <div class="btn-row" role="group" aria-label="Giant ionic structure tests">
+            <button type="button" class="btn is-active" id="ion-btn-nacl" onclick="setIonicMode('nacl')">NaCl Solid (6:6)</button>
+            <button type="button" class="btn" id="ion-btn-cscl" onclick="setIonicMode('cscl')">CsCl Lattice (8:8)</button>
+            <button type="button" class="btn" id="ion-btn-stress" onclick="setIonicMode('stress')">Apply Stress</button>
+            <button type="button" class="btn" id="ion-btn-molten" onclick="setIonicMode('molten')">Molten / Aqueous</button>
+          </div>
+          <svg id="svg-ionic" viewBox="0 0 380 210" aria-hidden="true"></svg>
+          <div class="stage-caption" id="ion-caption">
+            NaCl solid lattice: alternating Na⁺ and Cl⁻ ions sit in fixed positions. Electrical conductivity: None.
+          </div>
+        </div>
+      </article>
+
+      <!-- 9.5 Giant Metallic -->
+      <article class="archetype-block">
+        <div>
+          <span class="index-num">9.5 · GIANT METALLIC</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">Metal cations immersed in a sea of delocalised electrons</h3>
+          <p class="prose">
+            Metals such as copper (<span class="chem">Cu</span>) and iron (<span class="chem">Fe</span>) form giant lattices of positively charged metal ions held together by metallic bonds—the electrostatic attraction to a shared sea of mobile, delocalised valence electrons.
+          </p>
+          <ul class="prop-list">
+            <li><strong>Good conductors of electricity &amp; heat:</strong> Delocalised electrons drift freely under an applied voltage and transfer thermal energy rapidly.</li>
+            <li><strong>Malleable &amp; ductile:</strong> When hammered or drawn into wire, layers of metal ions slide over one another without shattering because the electron sea continuously binds them in their new positions.</li>
+            <li><strong>High melting points &amp; densities:</strong> Usually hard solids at room temperature (mercury, <span class="chem">Hg</span>, is the liquid exception) and insoluble in solvents unless a chemical reaction occurs.</li>
+          </ul>
+        </div>
+        <div class="svg-stage">
+          <div class="btn-row" role="group" aria-label="Giant metallic structure tests">
+            <button type="button" class="btn is-active" id="met-btn-rest" onclick="setMetallicMode('rest')">Resting Lattice</button>
+            <button type="button" class="btn" id="met-btn-current" onclick="setMetallicMode('current')">Apply Voltage</button>
+            <button type="button" class="btn" id="met-btn-hammer" onclick="setMetallicMode('hammer')">Hammer (Malleable)</button>
+          </div>
+          <svg id="svg-metallic" viewBox="0 0 380 210" aria-hidden="true"></svg>
+          <div class="stage-caption" id="met-caption">
+            Delocalised electrons move randomly between positive metal cations, holding the metallic lattice together in all directions.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 9.6: COMPARISON & MELTING POINT CHART -->
+    <section aria-labelledby="sec-9-6">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Section 9.6</span>
+        <span class="dossier-meta">Comparison of Structures &amp; Properties · Table 9.2 &amp; Experimental Data</span>
+      </div>
+      <h2 id="sec-9-6" class="section-title">Melting points separate molecular substances from giant lattices by hundreds of degrees</h2>
+      <p class="prose">
+        Plotting the measured melting points of substances from Class Practice 9.5 (<span class="chem">A–D</span>) and Chapter Exercise Q14–15 (<span class="chem">P–S, X</span>) reveals a stark thermal divide: breaking weak intermolecular forces takes little energy, whereas disrupting continuous ionic, metallic, or covalent networks demands extreme heat.
+      </p>
+
+      <div class="figure-card" style="margin-top:var(--space-lg);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <h3 class="sub-heading" style="margin:0;">Measured Melting Points Across Structural Classes</h3>
+            <span class="dossier-meta" style="text-transform:none;">Units: degrees Celsius (°C) · Click any bar to inspect bonding &amp; conductivity</span>
+          </div>
+          <div class="btn-row" style="gap:var(--space-xs);">
+            <span class="tag tag-molecular">Simple Molecular</span>
+            <span class="tag tag-ionic">Giant Ionic</span>
+            <span class="tag tag-metallic">Giant Metallic</span>
+            <span class="tag tag-covalent">Giant Covalent</span>
+          </div>
+        </div>
+
+        <svg id="mp-chart" viewBox="0 0 760 280" style="width:100%; height:auto; display:block;" role="img" aria-label="Horizontal bar chart comparing melting points from -68 degrees Celsius to 2566 degrees Celsius across the four structural types"></svg>
+
+        <div class="aside-box" id="mp-inspector" style="margin-top:var(--space-md);">
+          <span class="aside-label">Selected Substance Readout</span>
+          <div id="mp-inspector-body" style="font-size:0.9375rem;">
+            <strong>Substance D / S (Sodium chloride profile, <span class="chem">NaCl</span>):</strong> Melts at <span class="chem">801 °C</span> and boils at <span class="chem">1413 °C</span>. Poor conductor as a solid; good conductor when molten. Strong ionic bonds throughout the 3D lattice explain its high melting point.
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:var(--space-xl);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <h3 class="sub-heading" style="margin:0;">Table 9.2 · Master Property Matrix</h3>
+          <div class="btn-row" role="group" aria-label="Highlight a property row in Table 9.2">
+            <button type="button" class="btn is-active" id="tbl-btn-none" onclick="highlightTableRow('none')">All Properties</button>
+            <button type="button" class="btn" id="tbl-btn-mp" onclick="highlightTableRow('mp')">Melting Point</button>
+            <button type="button" class="btn" id="tbl-btn-sol" onclick="highlightTableRow('sol')">Solubility</button>
+            <button type="button" class="btn" id="tbl-btn-cond" onclick="highlightTableRow('cond')">Conductivity</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Property</th>
+                <th scope="col">Simple Molecular</th>
+                <th scope="col">Giant Covalent</th>
+                <th scope="col">Giant Ionic</th>
+                <th scope="col">Giant Metallic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-row="ex">
+                <th scope="row">Examples</th>
+                <td><span class="chem">H<sub>2</sub></span>, <span class="chem">I<sub>2</sub></span>, <span class="chem">H<sub>2</sub>O</span>, <span class="chem">NH<sub>3</sub></span>, <span class="chem">CCl<sub>4</sub></span></td>
+                <td><span class="chem">C</span> (diamond), <span class="chem">C</span> (graphite), <span class="chem">SiO<sub>2</sub></span></td>
+                <td><span class="chem">NaCl</span>, <span class="chem">CaO</span>, <span class="chem">KOH</span>, <span class="chem">MgO</span></td>
+                <td>All metals (<span class="chem">Cu</span>, <span class="chem">Fe</span>, <span class="chem">Hg</span>)</td>
+              </tr>
+              <tr data-row="part">
+                <th scope="row">Structure</th>
+                <td>Small discrete molecules (e.g. <span class="chem">H<sub>2</sub></span>)</td>
+                <td>Giant lattice of atoms (e.g. diamond)</td>
+                <td>Giant lattice of ions (e.g. <span class="chem">NaCl</span>)</td>
+                <td>Giant lattice of metal ions in a ‘sea’ of delocalised electrons</td>
+              </tr>
+              <tr data-row="bond">
+                <th scope="row">Attractive Forces</th>
+                <td><strong>Strong</strong> covalent bonds within molecules; <strong>weak</strong> intermolecular forces (van der Waals') between molecules</td>
+                <td>Strong covalent bonds link atoms <strong>throughout</strong> the network structure</td>
+                <td>Strong ionic bonds link oppositely charged ions <strong>throughout</strong> the structure</td>
+                <td>Metallic bonds link positively charged metal ions and the ‘sea’ of electrons</td>
+              </tr>
+              <tr data-row="state">
+                <th scope="row">State (Room Cond.)</th>
+                <td>Gases, volatile liquids, or low-melting solids</td>
+                <td>Solids</td>
+                <td>Solids</td>
+                <td>Solids (except mercury, <span class="chem">Hg</span>)</td>
+              </tr>
+              <tr data-row="mp">
+                <th scope="row">Melting Point</th>
+                <td>Low</td>
+                <td>Very high</td>
+                <td>High</td>
+                <td>Usually high</td>
+              </tr>
+              <tr data-row="hard">
+                <th scope="row">Hardness (Solid)</th>
+                <td>Soft</td>
+                <td>Usually hard (except graphite)</td>
+                <td>Hard (but brittle)</td>
+                <td>Usually hard (malleable &amp; ductile)</td>
+              </tr>
+              <tr data-row="sol">
+                <th scope="row">Solubility</th>
+                <td>(i) Water: most insoluble<br>(ii) Non-aqueous (<span class="chem">CCl<sub>4</sub></span>): generally soluble</td>
+                <td>(i) Water: insoluble<br>(ii) Non-aqueous: insoluble</td>
+                <td>(i) Water: most soluble<br>(ii) Non-aqueous: insoluble</td>
+                <td>(i) Water: insoluble (unless reactive)<br>(ii) Non-aqueous: insoluble</td>
+              </tr>
+              <tr data-row="cond">
+                <th scope="row">Electrical Conductivity</th>
+                <td>Non-conductors (a few like <span class="chem">HCl</span> react with water to give conducting solutions)</td>
+                <td>Non-conductors (except graphite)</td>
+                <td>Non-conductors when solid; good conductors when molten or in aqueous solution</td>
+                <td>Good conductors (solid &amp; molten)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9.7: PREDICTING STRUCTURES FROM PHYSICAL PROPERTIES -->
+    <section aria-labelledby="sec-9-7">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Section 9.7</span>
+        <span class="dossier-meta">Diagnostic Flowchart · Figure 9.19, Class Practice 9.5 &amp; Experiment 9.3</span>
+      </div>
+      <h2 id="sec-9-7" class="section-title">Predicting a substance's structure from five physical observations</h2>
+      <p class="prose">
+        In the laboratory, physical measurements act as structural fingerprints. Choose an unknown substance from Class Practice 9.5 or Chapter Exercise Q15—or test your own hypothetical data—to trace the five-step diagnostic flowchart from Figure 9.19.
+      </p>
+
+      <div class="asymmetric-split" style="margin-top:var(--space-lg);">
+        <!-- Left Controls -->
+        <div class="figure-card">
+          <div class="field-group">
+            <label for="sample-select" class="field-label">Select Unknown Substance (Source Data)</label>
+            <select id="sample-select" class="select-input" onchange="loadDiagnosticSample(this.value)">
+              <option value="A">Substance A (MP −7 °C · BP 59 °C · Poor / Poor)</option>
+              <option value="B">Substance B (MP 842 °C · BP 1484 °C · Good / Good)</option>
+              <option value="C">Substance C (MP 1670 °C · BP 2230 °C · Poor / Poor)</option>
+              <option value="D">Substance D (MP 801 °C · BP 1413 °C · Poor solid / Good molten)</option>
+              <option value="P">Substance P (MP 1610 °C · Poor · Insoluble in CCl₄)</option>
+              <option value="Q">Substance Q (MP −68 °C · Poor · Soluble in CCl₄)</option>
+              <option value="R">Substance R (MP 2047 °C · Good conductor · Insoluble)</option>
+              <option value="X">Substance X (MP 2566 °C · Poor solid / Good molten)</option>
+              <option value="graphite">Graphite Check (Solid conductor · Very high MP)</option>
+              <option value="manual">Custom Manual Test (Answer Q1–Q5 yourself)</option>
+            </select>
+          </div>
+
+          <div class="metric-strip" style="margin-top:var(--space-md);" id="sample-metrics">
+            <div class="metric-tile">
+              <span class="metric-label">Melting Point</span>
+              <span class="metric-value" id="diag-mp">−7 °C</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Solid Conductivity</span>
+              <span class="metric-value" id="diag-solid">Poor</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Molten / Aq. Cond.</span>
+              <span class="metric-value" id="diag-molten">Poor</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Solubility in CCl<sub>4</sub></span>
+              <span class="metric-value" id="diag-sol">Likely soluble</span>
+            </div>
+          </div>
+
+          <div id="manual-controls" style="display:none; margin-top:var(--space-md); border-top:var(--hairline-rule); padding-top:var(--space-md);">
+            <span class="field-label" style="display:block; margin-bottom:var(--space-sm);">Answer Step-by-Step</span>
+            <div id="manual-buttons" class="btn-row"></div>
+          </div>
+
+          <div class="aside-box" style="margin-top:var(--space-md);">
+            <span class="aside-label">Learning Tip · Experiment 9.3</span>
+            <p style="margin:0; font-size:0.9375rem;">
+              If Question 3 is <strong>Yes</strong> (conducts electricity as a solid), the substance is usually a <strong>giant metallic structure</strong>—but always check whether it is <strong>graphite</strong>, the sole giant covalent solid that conducts electricity.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Flowchart -->
+        <div class="figure-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-md);">
+            <h3 class="sub-heading" style="margin:0;">Figure 9.19 · Decision Path</h3>
+            <span class="dossier-meta" id="flow-step-counter">PATH TRACED</span>
+          </div>
+          <div class="flow-grid" id="flow-steps">
+            <div class="flow-step" id="flow-q1">
+              <div style="display:flex; justify-content:space-between; gap:var(--space-sm);">
+                <strong>1. Is the substance a gas or liquid under room conditions?</strong>
+                <span class="index-num" id="ans-q1">NO</span>
+              </div>
+              <div style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">
+                Yes &rarr; Simple molecular structure &nbsp;|&nbsp; No &rarr; Proceed to Question 2
+              </div>
+            </div>
+
+            <div class="flow-step" id="flow-q2">
+              <div style="display:flex; justify-content:space-between; gap:var(--space-sm);">
+                <strong>2. Does the substance have a low melting point?</strong>
+                <span class="index-num" id="ans-q2">YES</span>
+              </div>
+              <div style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">
+                Yes &rarr; Simple molecular structure &nbsp;|&nbsp; No &rarr; Proceed to Question 3
+              </div>
+            </div>
+
+            <div class="flow-step" id="flow-q3">
+              <div style="display:flex; justify-content:space-between; gap:var(--space-sm);">
+                <strong>3. Does the substance conduct electricity in the solid state?</strong>
+                <span class="index-num" id="ans-q3">&mdash;</span>
+              </div>
+              <div style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">
+                Yes &rarr; Giant metallic structure (or graphite) &nbsp;|&nbsp; No &rarr; Proceed to Question 4
+              </div>
+            </div>
+
+            <div class="flow-step" id="flow-q4">
+              <div style="display:flex; justify-content:space-between; gap:var(--space-sm);">
+                <strong>4. Does the substance conduct when molten or in aqueous solution?</strong>
+                <span class="index-num" id="ans-q4">&mdash;</span>
+              </div>
+              <div style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">
+                Yes &rarr; Giant ionic structure &nbsp;|&nbsp; No &rarr; Proceed to Question 5
+              </div>
+            </div>
+
+            <div class="flow-step" id="flow-q5">
+              <div style="display:flex; justify-content:space-between; gap:var(--space-sm);">
+                <strong>5. Does the substance have a very high melting point?</strong>
+                <span class="index-num" id="ans-q5">&mdash;</span>
+              </div>
+              <div style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">
+                Yes &rarr; Giant covalent structure
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-outcome" id="flow-outcome">
+            <span class="aside-label">Deduced Structure</span>
+            <h4 class="sub-heading" id="flow-result-title" style="margin-bottom:var(--space-xs);">Simple Molecular Structure</h4>
+            <p style="margin:0; font-size:0.9375rem;" id="flow-result-desc">
+              Substance A is a volatile liquid at room temperature (MP −7 °C, BP 59 °C) and does not conduct electricity, showing weak intermolecular forces between discrete molecules.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9.8 & 9.9: PREDICTING PROPERTIES & APPLICATIONS -->
+    <section aria-labelledby="sec-9-8">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Sections 9.8–9.9</span>
+        <span class="dossier-meta">Predicting From Elements &amp; Engineering Specialised Materials</span>
+      </div>
+      <h2 id="sec-9-8" class="section-title">From Periodic Table groups to predicted properties—and specialised materials</h2>
+      <p class="prose">
+        Knowing which elements react allows us to predict a compound's bonding, formula, structure, and physical behaviour before ever stepping into the laboratory. Select a reaction pair from Class Practice 9.6 and Chapter 9 examples below.
+      </p>
+
+      <div class="figure-card" style="margin-top:var(--space-lg);">
+        <div class="btn-row" role="group" aria-label="Select reacting elements to predict properties">
+          <button type="button" class="btn is-active" id="pred-btn-mgbr" onclick="selectCompound('mgbr')">Magnesium + Bromine</button>
+          <button type="button" class="btn" id="pred-btn-pcl" onclick="selectCompound('pcl')">Phosphorus + Chlorine</button>
+          <button type="button" class="btn" id="pred-btn-nacl" onclick="selectCompound('nacl')">Sodium + Chlorine</button>
+          <button type="button" class="btn" id="pred-btn-sio2" onclick="selectCompound('sio2')">Silicon + Oxygen</button>
+          <button type="button" class="btn" id="pred-btn-h2o" onclick="selectCompound('h2o')">Hydrogen + Oxygen</button>
+        </div>
+
+        <div class="two-col" style="margin-top:var(--space-lg);">
+          <div>
+            <span class="index-num" id="pred-badge">CLASS PRACTICE 9.6 (1)</span>
+            <h3 class="sub-heading" id="pred-equation" style="margin-top:var(--space-sm);">
+              <span class="chem">Mg(s) + Br<sub>2</sub>(l) &rarr; MgBr<sub>2</sub>(s)</span>
+            </h3>
+            <p class="prose" id="pred-mechanism">
+              Magnesium (Group II metal) transfers two outer-shell electrons to two bromine atoms (Group VII non-metals), forming <span class="chem">Mg<sup>2+</sup></span> and <span class="chem">Br<sup>&minus;</sup></span> ions arranged in a continuous 3D lattice.
+            </p>
+          </div>
+          <div class="metric-strip">
+            <div class="metric-tile">
+              <span class="metric-label">Formula &amp; Structure</span>
+              <span class="metric-value" id="pred-struct">MgBr<sub>2</sub> · Giant Ionic</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">State &amp; MP / BP</span>
+              <span class="metric-value" id="pred-mp">Solid · High MP &amp; BP</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Solubility</span>
+              <span class="metric-value" id="pred-sol">Soluble in H<sub>2</sub>O; insoluble in CCl<sub>4</sub></span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Conductivity</span>
+              <span class="metric-value" id="pred-cond">Molten / aqueous only</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9.9 Applications -->
+      <div class="card-grid" style="margin-top:var(--space-xl);">
+        <article class="figure-card">
+          <span class="index-num">9.9 · KEVLAR</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">Bullet-Proof Vests</h3>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            Kevlar is a man-made fabric engineered from research on structure and chemical bonding. Very strong and able to absorb energy well, it withstands great force from a speeding bullet and spreads its momentum to protect the human body.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">9.9 · ALLOTROPES</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">Diamond Rings &amp; Pencil Lead</h3>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            Diamond's rigid 3D covalent network suits cutting tools and jewellery; graphite's slippery, layered sheets leave dark marks on paper and serve as inert electrodes thanks to delocalised electrons.
+          </p>
+        </article>
+
+        <article class="figure-card">
+          <span class="index-num">9.9 · NEW MATERIALS</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">Superconductors &amp; Superglue</h3>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            By tailoring intermolecular attractions, covalent cross-links, and lattice geometry, materials scientists design specialised adhesives such as superglue and zero-resistance superconductors.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER REVIEW QUIZ -->
+    <section aria-labelledby="sec-quiz">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Self-Check</span>
+        <span class="dossier-meta">Chapter 9 Practice Questions · Instant Explanation</span>
+      </div>
+      <h2 id="sec-quiz" class="section-title">Test your grasp of structures, bonding, and properties</h2>
+
+      <div class="card-grid" id="quiz-container" style="margin-top:var(--space-lg);"></div>
+    </section>
+
+    <footer class="doc-footer">
+      <div>
+        <strong>Sources:</strong> Grounded in <em>Chapter 9: Structures and Properties of Substances</em> (Sections 9.1–9.9, Table 9.2, Figure 9.2, Figure 9.19, Class Practice 9.5–9.6, Experiment 9.3, and Chapter Exercise Q11–Q19), with ion notation conventions consistent with Chapters 7 and 11.
+      </div>
+      <div class="dossier-meta">
+        UK English · Proper Ionic &amp; Molecular Notation
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. TAXONOMY FILTER (Section 9.1)
+    // =========================================================================
+    function filterTaxonomy(branch) {
+      var btns = ['all', 'molecular', 'giant'];
+      for (var i = 0; i < btns.length; i++) {
+        var b = document.getElementById('tax-btn-' + btns[i]);
+        if (b) {
+          if (btns[i] === branch) b.classList.add('is-active');
+          else b.classList.remove('is-active');
+        }
+      }
+      var cards = document.querySelectorAll('#taxonomy-grid .taxonomy-card');
+      for (var j = 0; j < cards.length; j++) {
+        var cardBranch = cards[j].getAttribute('data-branch');
+        cards[j].classList.remove('is-dimmed', 'is-focused');
+        if (branch !== 'all') {
+          if (cardBranch === branch) cards[j].classList.add('is-focused');
+          else cards[j].classList.add('is-dimmed');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 2. INTERACTIVE LATTICE & BONDING LABS (Sections 9.2 - 9.5)
+    // =========================================================================
+    function setMolecularState(mode) {
+      var svg = document.getElementById('svg-molecular');
+      var cap = document.getElementById('mol-caption');
+      var bSolid = document.getElementById('mol-btn-solid');
+      var bHeat = document.getElementById('mol-btn-heat');
+      if (!svg || !cap) return;
+
+      if (bSolid) bSolid.classList.toggle('is-active', mode === 'solid');
+      if (bHeat) bHeat.classList.toggle('is-active', mode === 'heat');
+
+      if (mode === 'solid') {
+        svg.innerHTML = `
+          <line x1="120" y1="68" x2="215" y2="68" class="svg-bond-weak" />
+          <line x1="92" y1="88" x2="92" y2="140" class="svg-bond-weak" />
+          <line x1="255" y1="88" x2="255" y2="140" class="svg-bond-weak" />
+          <line x1="130" y1="158" x2="225" y2="158" class="svg-bond-weak" />
+          <line x1="120" y1="82" x2="225" y2="144" class="svg-bond-weak" />
+
+          <g>
+            <line x1="72" y1="68" x2="112" y2="68" class="svg-bond-covalent" />
+            <circle cx="72" cy="68" r="18" class="svg-atom-i" />
+            <circle cx="112" cy="68" r="18" class="svg-atom-i" />
+            <text x="72" y="72" text-anchor="middle" class="svg-label">I</text>
+            <text x="112" y="72" text-anchor="middle" class="svg-label">I</text>
+          </g>
+          <g>
+            <line x1="235" y1="68" x2="275" y2="68" class="svg-bond-covalent" />
+            <circle cx="235" cy="68" r="18" class="svg-atom-i" />
+            <circle cx="275" cy="68" r="18" class="svg-atom-i" />
+            <text x="235" y="72" text-anchor="middle" class="svg-label">I</text>
+            <text x="275" y="72" text-anchor="middle" class="svg-label">I</text>
+          </g>
+          <g>
+            <line x1="72" y1="158" x2="112" y2="158" class="svg-bond-covalent" />
+            <circle cx="72" cy="158" r="18" class="svg-atom-i" />
+            <circle cx="112" cy="158" r="18" class="svg-atom-i" />
+            <text x="72" y="162" text-anchor="middle" class="svg-label">I</text>
+            <text x="112" y="162" text-anchor="middle" class="svg-label">I</text>
+          </g>
+          <g>
+            <line x1="235" y1="158" x2="275" y2="158" class="svg-bond-covalent" />
+            <circle cx="235" cy="158" r="18" class="svg-atom-i" />
+            <circle cx="275" cy="158" r="18" class="svg-atom-i" />
+            <text x="235" y="162" text-anchor="middle" class="svg-label">I</text>
+            <text x="275" y="162" text-anchor="middle" class="svg-label">I</text>
+          </g>
+          <text x="190" y="24" text-anchor="middle" class="svg-label-muted">Solid black lines: strong covalent bonds · Dashed amber: weak van der Waals' forces</text>
+        `;
+        cap.innerHTML = `At room temperature, discrete <span class="chem">I<sub>2</sub></span> molecules are packed in a soft solid by weak van der Waals' forces (dashed amber lines).`;
+      } else {
+        svg.innerHTML = `
+          <g transform="translate(-18,-18) rotate(-18 72 68)">
+            <line x1="72" y1="68" x2="112" y2="68" class="svg-bond-covalent" />
+            <circle cx="72" cy="68" r="18" class="svg-atom-i" />
+            <circle cx="112" cy="68" r="18" class="svg-atom-i" />
+            <text x="72" y="72" text-anchor="middle" class="svg-label">I</text>
+            <text x="112" y="72" text-anchor="middle" class="svg-label">I</text>
+          </g>
+          <g transform="translate(26,-16) rotate(22 255 68)">
+            <line x1="235" y1="68" x2="275" y2="68" class="svg-bond-covalent" />
+            <circle cx="235" cy="68" r="18" class="svg-atom-i" />
+            <circle cx="275" cy="68" r="18" class="svg-atom-i" />
+            <text x="235" y="72" text-anchor="middle" class="svg-label">I</text>
+            <text x="275" y="72" text-anchor="middle" class="svg-label">I</text>
+          </g>
+          <g transform="translate(-12,14) rotate(15 92 158)">
+            <line x1="72" y1="158" x2="112" y2="158" class="svg-bond-covalent" />
+            <circle cx="72" cy="158" r="18" class="svg-atom-i" />
+            <circle cx="112" cy="158" r="18" class="svg-atom-i" />
+            <text x="72" y="162" text-anchor="middle" class="svg-label">I</text>
+            <text x="112" y="162" text-anchor="middle" class="svg-label">I</text>
+          </g>
+          <g transform="translate(28,12) rotate(-20 255 158)">
+            <line x1="235" y1="158" x2="275" y2="158" class="svg-bond-covalent" />
+            <circle cx="235" cy="158" r="18" class="svg-atom-i" />
+            <circle cx="275" cy="158" r="18" class="svg-atom-i" />
+            <text x="235" y="162" text-anchor="middle" class="svg-label">I</text>
+            <text x="275" y="162" text-anchor="middle" class="svg-label">I</text>
+          </g>
+          <text x="190" y="24" text-anchor="middle" class="svg-label-muted">Weak intermolecular forces break easily; covalent I–I bonds remain intact!</text>
+        `;
+        cap.innerHTML = `Gentle heating overcomes the weak van der Waals' forces so intact <span class="chem">I<sub>2</sub></span> molecules escape as purple vapour—the strong covalent <span class="chem">I&ndash;I</span> bond does not break.`;
+      }
+    }
+
+    function setCovalentForm(form) {
+      var svg = document.getElementById('svg-covalent');
+      var cap = document.getElementById('cov-caption');
+      var bDia = document.getElementById('cov-btn-diamond');
+      var bGra = document.getElementById('cov-btn-graphite');
+      if (!svg || !cap) return;
+
+      if (bDia) bDia.classList.toggle('is-active', form === 'diamond');
+      if (bGra) bGra.classList.toggle('is-active', form === 'graphite');
+
+      if (form === 'diamond') {
+        svg.innerHTML = `
+          <line x1="190" y1="45" x2="190" y2="95" class="svg-bond-covalent" />
+          <line x1="190" y1="95" x2="132" y2="128" class="svg-bond-covalent" />
+          <line x1="190" y1="95" x2="248" y2="128" class="svg-bond-covalent" />
+          <line x1="190" y1="95" x2="190" y2="152" class="svg-bond-covalent" />
+          <line x1="132" y1="128" x2="88" y2="165" class="svg-bond-covalent" />
+          <line x1="132" y1="128" x2="132" y2="178" class="svg-bond-covalent" />
+          <line x1="248" y1="128" x2="292" y2="165" class="svg-bond-covalent" />
+          <line x1="248" y1="128" x2="248" y2="178" class="svg-bond-covalent" />
+          <line x1="190" y1="152" x2="155" y2="185" class="svg-bond-covalent" />
+          <line x1="190" y1="152" x2="225" y2="185" class="svg-bond-covalent" />
+
+          <circle cx="190" cy="45" r="11" class="svg-atom-c" />
+          <circle cx="190" cy="95" r="12" class="svg-atom-c" />
+          <circle cx="132" cy="128" r="11" class="svg-atom-c" />
+          <circle cx="248" cy="128" r="11" class="svg-atom-c" />
+          <circle cx="190" cy="152" r="11" class="svg-atom-c" />
+          <circle cx="88" cy="165" r="9" class="svg-atom-c" />
+          <circle cx="132" cy="178" r="9" class="svg-atom-c" />
+          <circle cx="292" cy="165" r="9" class="svg-atom-c" />
+          <circle cx="248" cy="178" r="9" class="svg-atom-c" />
+          <circle cx="155" cy="185" r="8" class="svg-atom-c" />
+          <circle cx="225" cy="185" r="8" class="svg-atom-c" />
+          <text x="190" y="22" text-anchor="middle" class="svg-label-muted">Every carbon atom forms 4 strong covalent bonds in 3D</text>
+        `;
+        cap.innerHTML = `Diamond: rigid 3D tetrahedral network of carbon atoms. All outer electrons are held in covalent bonds, so diamond is ultra-hard and a non-conductor.`;
+      } else {
+        svg.innerHTML = `
+          <!-- Weak interlayer forces -->
+          <line x1="90" y1="72" x2="90" y2="140" class="svg-bond-weak" />
+          <line x1="190" y1="72" x2="190" y2="140" class="svg-bond-weak" />
+          <line x1="290" y1="72" x2="290" y2="140" class="svg-bond-weak" />
+
+          <!-- Layer 1 -->
+          <line x1="60" y1="72" x2="120" y2="56" class="svg-bond-covalent" />
+          <line x1="120" y1="56" x2="190" y2="72" class="svg-bond-covalent" />
+          <line x1="190" y1="72" x2="255" y2="56" class="svg-bond-covalent" />
+          <line x1="255" y1="56" x2="320" y2="72" class="svg-bond-covalent" />
+          <circle cx="60" cy="72" r="9" class="svg-atom-c" />
+          <circle cx="120" cy="56" r="9" class="svg-atom-c" />
+          <circle cx="190" cy="72" r="9" class="svg-atom-c" />
+          <circle cx="255" cy="56" r="9" class="svg-atom-c" />
+          <circle cx="320" cy="72" r="9" class="svg-atom-c" />
+
+          <!-- Layer 2 -->
+          <line x1="60" y1="140" x2="120" y2="124" class="svg-bond-covalent" />
+          <line x1="120" y1="124" x2="190" y2="140" class="svg-bond-covalent" />
+          <line x1="190" y1="140" x2="255" y2="124" class="svg-bond-covalent" />
+          <line x1="255" y1="124" x2="320" y2="140" class="svg-bond-covalent" />
+          <circle cx="60" cy="140" r="9" class="svg-atom-c" />
+          <circle cx="120" cy="124" r="9" class="svg-atom-c" />
+          <circle cx="190" cy="140" r="9" class="svg-atom-c" />
+          <circle cx="255" cy="124" r="9" class="svg-atom-c" />
+          <circle cx="320" cy="140" r="9" class="svg-atom-c" />
+
+          <!-- Delocalised electrons -->
+          <circle cx="92" cy="84" r="5.5" class="svg-electron" />
+          <circle cx="155" cy="82" r="5.5" class="svg-electron" />
+          <circle cx="222" cy="84" r="5.5" class="svg-electron" />
+          <circle cx="288" cy="82" r="5.5" class="svg-electron" />
+          <circle cx="100" cy="152" r="5.5" class="svg-electron" />
+          <circle cx="165" cy="150" r="5.5" class="svg-electron" />
+          <circle cx="235" cy="152" r="5.5" class="svg-electron" />
+          <circle cx="295" cy="150" r="5.5" class="svg-electron" />
+
+          <text x="190" y="24" text-anchor="middle" class="svg-label-muted">Hexagonal carbon sheets + delocalised electrons (gold dots)</text>
+          <text x="190" y="186" text-anchor="middle" class="svg-label-muted">Weak forces between layers allow sheets to slide easily</text>
+        `;
+        cap.innerHTML = `Graphite: weak forces between layers make it soft and slippery, while delocalised electrons move freely along each carbon sheet to conduct electricity.`;
+      }
+    }
+
+    function setIonicMode(mode) {
+      var svg = document.getElementById('svg-ionic');
+      var cap = document.getElementById('ion-caption');
+      var modes = ['nacl', 'cscl', 'stress', 'molten'];
+      if (!svg || !cap) return;
+
+      for (var i = 0; i < modes.length; i++) {
+        var b = document.getElementById('ion-btn-' + modes[i]);
+        if (b) b.classList.toggle('is-active', modes[i] === mode);
+      }
+
+      if (mode === 'nacl') {
+        var out = `<text x="190" y="22" text-anchor="middle" class="svg-label-muted">NaCl cubic lattice · Alternating Na⁺ (blue) &amp; Cl⁻ (green) ions</text>`;
+        var cols = [95, 155, 215, 275];
+        var rows = [65, 115, 165];
+        for (var r = 0; r < rows.length; r++) {
+          for (var c = 0; c < cols.length; c++) {
+            var isPos = (r + c) % 2 === 0;
+            var rad = isPos ? 14 : 18;
+            var cls = isPos ? 'svg-ion-pos' : 'svg-ion-neg';
+            var lbl = isPos ? 'Na⁺' : 'Cl⁻';
+            out += `<circle cx="${cols[c]}" cy="${rows[r]}" r="${rad}" class="${cls}" />`;
+            out += `<text x="${cols[c]}" y="${rows[r] + 4}" text-anchor="middle" class="svg-label-inv">${lbl}</text>`;
+          }
+        }
+        svg.innerHTML = out;
+        cap.innerHTML = `<span class="chem">NaCl</span> solid lattice: each <span class="chem">Na<sup>+</sup></span> is surrounded by 6 <span class="chem">Cl<sup>&minus;</sup></span> ions (and vice versa). Ions are fixed in place: <strong>no electrical conduction</strong>.`;
+      } else if (mode === 'cscl') {
+        svg.innerHTML = `
+          <text x="190" y="22" text-anchor="middle" class="svg-label-muted">CsCl unit cell (8:8 coordination) · 1 Cs⁺ surrounded by 8 Cl⁻ ions</text>
+          <rect x="130" y="55" width="90" height="90" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <rect x="165" y="80" width="90" height="90" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <line x1="130" y1="55" x2="165" y2="80" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <line x1="220" y1="55" x2="255" y2="80" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <line x1="130" y1="145" x2="165" y2="170" stroke="var(--outline-variant)" stroke-width="1.5" />
+          <line x1="220" y1="145" x2="255" y2="170" stroke="var(--outline-variant)" stroke-width="1.5" />
+
+          <circle cx="130" cy="55" r="14" class="svg-ion-neg" />
+          <circle cx="220" cy="55" r="14" class="svg-ion-neg" />
+          <circle cx="130" cy="145" r="14" class="svg-ion-neg" />
+          <circle cx="220" cy="145" r="14" class="svg-ion-neg" />
+
+          <circle cx="192" cy="112" r="18" class="svg-ion-cs" />
+          <text x="192" y="116" text-anchor="middle" class="svg-label-inv">Cs⁺</text>
+
+          <circle cx="165" cy="80" r="14" class="svg-ion-neg" />
+          <circle cx="255" cy="80" r="14" class="svg-ion-neg" />
+          <circle cx="165" cy="170" r="14" class="svg-ion-neg" />
+          <circle cx="255" cy="170" r="14" class="svg-ion-neg" />
+          <text x="255" y="174" text-anchor="middle" class="svg-label-inv">Cl⁻</text>
+        `;
+        cap.innerHTML = `<span class="chem">CsCl</span> giant ionic structure: each <span class="chem">Cs<sup>+</sup></span> ion sits at the centre of a cube surrounded by 8 <span class="chem">Cl<sup>&minus;</sup></span> ions, and each <span class="chem">Cl<sup>&minus;</sup></span> is surrounded by 8 <span class="chem">Cs<sup>+</sup></span> ions.`;
+      } else if (mode === 'stress') {
+        var outS = `<text x="190" y="22" text-anchor="middle" class="svg-label-muted">Mechanical stress shifts right-hand column by 1 row → like charges align &amp; repel!</text>`;
+        var colsS = [95, 155, 225, 285];
+        var rowsS = [65, 115, 165];
+        for (var r2 = 0; r2 < rowsS.length; r2++) {
+          for (var c2 = 0; c2 < colsS.length; c2++) {
+            var yShift = c2 >= 2 ? 42 : 0;
+            var isPosS = (r2 + c2) % 2 === 0;
+            var radS = isPosS ? 14 : 18;
+            var clsS = isPosS ? 'svg-ion-pos' : 'svg-ion-neg';
+            var lblS = isPosS ? 'Na⁺' : 'Cl⁻';
+            outS += `<circle cx="${colsS[c2]}" cy="${rowsS[r2] + yShift - 18}" r="${radS}" class="${clsS}" />`;
+            outS += `<text x="${colsS[c2]}" y="${rowsS[r2] + yShift - 14}" text-anchor="middle" class="svg-label-inv">${lblS}</text>`;
+          }
+        }
+        outS += `<line x1="190" y1="36" x2="190" y2="196" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="5 3" />`;
+        svg.innerHTML = outS;
+        cap.innerHTML = `<strong>Brittle fracture:</strong> When stressed, ions slide so <span class="chem">Na<sup>+</sup></span> faces <span class="chem">Na<sup>+</sup></span> and <span class="chem">Cl<sup>&minus;</sup></span> faces <span class="chem">Cl<sup>&minus;</sup></span>. Strong electrostatic repulsion splits the crystal apart.`;
+      } else {
+        svg.innerHTML = `
+          <text x="190" y="22" text-anchor="middle" class="svg-label-muted">Molten or dissolved in water: ions break free and carry electric current</text>
+          <rect x="28" y="42" width="16" height="146" fill="var(--on-surface)" rx="2" />
+          <text x="36" y="36" text-anchor="middle" class="svg-label">(−)</text>
+          <rect x="336" y="42" width="16" height="146" fill="var(--on-surface)" rx="2" />
+          <text x="344" y="36" text-anchor="middle" class="svg-label">(+)</text>
+
+          <circle cx="110" cy="72" r="14" class="svg-ion-pos" />
+          <text x="110" y="76" text-anchor="middle" class="svg-label-inv">Na⁺</text>
+          <line x1="92" y1="72" x2="64" y2="72" stroke="var(--data-1)" stroke-width="2" />
+
+          <circle cx="155" cy="145" r="14" class="svg-ion-pos" />
+          <text x="155" y="149" text-anchor="middle" class="svg-label-inv">Na⁺</text>
+          <line x1="137" y1="145" x2="105" y2="145" stroke="var(--data-1)" stroke-width="2" />
+
+          <circle cx="255" cy="82" r="18" class="svg-ion-neg" />
+          <text x="255" y="86" text-anchor="middle" class="svg-label-inv">Cl⁻</text>
+          <line x1="277" y1="82" x2="312" y2="82" stroke="var(--data-3)" stroke-width="2" />
+
+          <circle cx="235" cy="155" r="18" class="svg-ion-neg" />
+          <text x="235" y="159" text-anchor="middle" class="svg-label-inv">Cl⁻</text>
+          <line x1="257" y1="155" x2="295" y2="155" stroke="var(--data-3)" stroke-width="2" />
+        `;
+        cap.innerHTML = `<strong>Conducts electricity:</strong> When molten or dissolved in water, mobile <span class="chem">Na<sup>+</sup></span> ions migrate toward the negative electrode and <span class="chem">Cl<sup>&minus;</sup></span> ions toward the positive electrode.`;
+      }
+    }
+
+    function setMetallicMode(mode) {
+      var svg = document.getElementById('svg-metallic');
+      var cap = document.getElementById('met-caption');
+      var modes = ['rest', 'current', 'hammer'];
+      if (!svg || !cap) return;
+
+      for (var i = 0; i < modes.length; i++) {
+        var b = document.getElementById('met-btn-' + modes[i]);
+        if (b) b.classList.toggle('is-active', modes[i] === mode);
+      }
+
+      var cols = [80, 145, 210, 275];
+      var rows = [65, 115, 165];
+      var out = '';
+
+      if (mode === 'rest') {
+        out += `<text x="190" y="22" text-anchor="middle" class="svg-label-muted">Positive metal ions in a ‘sea’ of delocalised electrons (gold)</text>`;
+        for (var r = 0; r < rows.length; r++) {
+          for (var c = 0; c < cols.length; c++) {
+            var cx = cols[c] + (r % 2 === 1 ? 22 : 0);
+            out += `<circle cx="${cx}" cy="${rows[r]}" r="16" class="svg-metal-ion" />`;
+            out += `<text x="${cx}" y="${rows[r] + 4}" text-anchor="middle" class="svg-label-inv">+</text>`;
+          }
+        }
+        var elec = [[55,88],[115,48],[175,90],[245,50],[310,90],[92,140],[162,142],[232,138],[302,142],[125,186],[260,185]];
+        for (var e = 0; e < elec.length; e++) {
+          out += `<circle cx="${elec[e][0]}" cy="${elec[e][1]}" r="5.5" class="svg-electron" />`;
+        }
+        svg.innerHTML = out;
+        cap.innerHTML = `Metallic bonding: strong electrostatic attraction between regular rows of positive metal ions and the surrounding sea of delocalised electrons.`;
+      } else if (mode === 'current') {
+        out += `<text x="190" y="22" text-anchor="middle" class="svg-label-muted">Voltage applied: delocalised electrons drift toward positive terminal (+)</text>`;
+        for (var r2 = 0; r2 < rows.length; r2++) {
+          for (var c2 = 0; c2 < cols.length; c2++) {
+            var cx2 = cols[c2] + (r2 % 2 === 1 ? 22 : 0);
+            out += `<circle cx="${cx2}" cy="${rows[r2]}" r="16" class="svg-metal-ion" />`;
+            out += `<text x="${cx2}" y="${rows[r2] + 4}" text-anchor="middle" class="svg-label-inv">+</text>`;
+          }
+        }
+        var elec2 = [[65,90],[135,90],[205,90],[275,90],[85,142],[155,142],[225,142],[295,142]];
+        for (var e2 = 0; e2 < elec2.length; e2++) {
+          out += `<line x1="${elec2[e2][0]}" y1="${elec2[e2][1]}" x2="${elec2[e2][0] + 24}" y2="${elec2[e2][1]}" stroke="var(--tertiary)" stroke-width="2" />`;
+          out += `<circle cx="${elec2[e2][0]}" cy="${elec2[e2][1]}" r="5.5" class="svg-electron" />`;
+        }
+        svg.innerHTML = out;
+        cap.innerHTML = `<strong>Electrical conductor:</strong> Metal cations remain in place while delocalised electrons flow smoothly across the lattice.`;
+      } else {
+        out += `<text x="190" y="22" text-anchor="middle" class="svg-label-muted">Layers slide without shattering because the electron sea remains non-directional</text>`;
+        for (var r3 = 0; r3 < rows.length; r3++) {
+          for (var c3 = 0; c3 < cols.length; c3++) {
+            var slide = r3 === 0 ? 45 : (r3 === 1 ? 22 : 0);
+            var cx3 = cols[c3] + slide;
+            out += `<circle cx="${cx3}" cy="${rows[r3]}" r="16" class="svg-metal-ion" />`;
+            out += `<text x="${cx3}" y="${rows[r3] + 4}" text-anchor="middle" class="svg-label-inv">+</text>`;
+          }
+        }
+        var elec3 = [[100,90],[170,90],[245,90],[315,90],[92,140],[162,142],[232,138],[302,142]];
+        for (var e3 = 0; e3 < elec3.length; e3++) {
+          out += `<circle cx="${elec3[e3][0]}" cy="${elec3[e3][1]}" r="5.5" class="svg-electron" />`;
+        }
+        svg.innerHTML = out;
+        cap.innerHTML = `<strong>Malleable &amp; ductile:</strong> When hammered, layers of cations slip past one another, yet the metallic bond holds firm because delocalised electrons adapt around them.`;
+      }
+    }
+
+    // =========================================================================
+    // 3. MELTING POINT CHART & TABLE 9.2 (Section 9.6)
+    // =========================================================================
+    var mpData = [
+      { id: 'Q', label: `Substance Q (Q15)`, mp: -68, struct: `Simple molecular`, color: `var(--data-2)`,
+        detail: `<strong>Substance Q (Chapter Exercise Q15):</strong> Melts at <span class="chem">&minus;68 °C</span>, poor electrical conductor, soluble in tetrachloromethane (<span class="chem">CCl<sub>4</sub></span>). Consists of discrete molecules held by weak intermolecular forces.` },
+      { id: 'A', label: `Substance A (CP 9.5)`, mp: -7, struct: `Simple molecular`, color: `var(--data-2)`,
+        detail: `<strong>Substance A (Class Practice 9.5):</strong> Melts at <span class="chem">&minus;7 °C</span> and boils at <span class="chem">59 °C</span>. Poor conductor when solid or molten. Likely soluble in non-aqueous solvents such as <span class="chem">CCl<sub>4</sub></span>.` },
+      { id: 'D', label: `Substance D / S (NaCl)`, mp: 801, struct: `Giant ionic`, color: `var(--data-1)`,
+        detail: `<strong>Substance D / S (Sodium chloride profile, <span class="chem">NaCl</span>):</strong> Melts at <span class="chem">801 °C</span> and boils at <span class="chem">1413 °C</span>. Poor conductor as a solid; good conductor when molten. Strong ionic bonds throughout the 3D lattice explain its high melting point.` },
+      { id: 'B', label: `Substance B (CP 9.5)`, mp: 842, struct: `Giant metallic`, color: `var(--data-3)`,
+        detail: `<strong>Substance B (Class Practice 9.5):</strong> Melts at <span class="chem">842 °C</span> and boils at <span class="chem">1484 °C</span>. Conducts electricity well in both solid and molten states due to its sea of delocalised electrons.` },
+      { id: 'P', label: `Substance P (Q15)`, mp: 1610, struct: `Giant covalent`, color: `var(--data-4)`,
+        detail: `<strong>Substance P (Chapter Exercise Q15, e.g. <span class="chem">SiO<sub>2</sub></span>):</strong> Very high melting point (<span class="chem">1610 °C</span>), poor electrical conductivity, and insoluble in <span class="chem">CCl<sub>4</sub></span>. Giant covalent network.` },
+      { id: 'C', label: `Substance C (CP 9.5)`, mp: 1670, struct: `Giant covalent`, color: `var(--data-4)`,
+        detail: `<strong>Substance C (Class Practice 9.5):</strong> Very high melting point (<span class="chem">1670 °C</span>, BP <span class="chem">2230 °C</span>), poor electrical conductivity when solid and molten. Extensive strong covalent bonds require huge thermal energy to break.` },
+      { id: 'R', label: `Substance R (Q15)`, mp: 2047, struct: `Giant metallic`, color: `var(--data-3)`,
+        detail: `<strong>Substance R (Chapter Exercise Q15):</strong> Melts at <span class="chem">2047 °C</span>, good electrical conductor under room conditions, insoluble in <span class="chem">CCl<sub>4</sub></span>. Giant metallic structure (or graphite-type conductor).` },
+      { id: 'X', label: `Substance X (Q14)`, mp: 2566, struct: `Giant ionic`, color: `var(--data-1)`,
+        detail: `<strong>Substance X (Chapter Exercise Q14):</strong> Melts at <span class="chem">2566 °C</span>; conducts electricity when molten but not in the solid state—hallmarks of a high-melting ionic compound.` }
+    ];
+
+    function renderMpChart(activeId) {
+      var svg = document.getElementById('mp-chart');
+      if (!svg) return;
+
+      var leftPad = 155;
+      var rightPad = 95;
+      var chartW = 760 - leftPad - rightPad;
+      var minVal = -200;
+      var maxVal = 2800;
+
+      function xPos(val) {
+        return leftPad + ((val - minVal) / (maxVal - minVal)) * chartW;
+      }
+
+      var zeroX = xPos(0);
+      var html = '';
+
+      // Gridlines
+      var ticks = [0, 500, 1000, 1500, 2000, 2500];
+      for (var t = 0; t < ticks.length; t++) {
+        var tx = xPos(ticks[t]);
+        html += `<line x1="${tx}" y1="18" x2="${tx}" y2="248" class="${ticks[t] === 0 ? 'svg-axis' : 'svg-gridline'}" />`;
+        html += `<text x="${tx}" y="266" text-anchor="middle" class="svg-label-muted">${ticks[t]} °C</text>`;
+      }
+
+      for (var i = 0; i < mpData.length; i++) {
+        var d = mpData[i];
+        var y = 26 + i * 28;
+        var isSel = d.id === activeId;
+        var xStart = d.mp >= 0 ? zeroX : xPos(d.mp);
+        var w = Math.max(4, Math.abs(xPos(d.mp) - zeroX));
+        var labelX = d.mp >= 0 ? xStart + w + 8 : zeroX + 8;
+
+        html += `<g style="cursor:pointer;" onclick="selectMpSample('${d.id}')">`;
+        html += `<rect x="0" y="${y - 6}" width="760" height="24" fill="${isSel ? 'var(--surface-container)' : 'transparent'}" rx="3" />`;
+        html += `<text x="${leftPad - 10}" y="${y + 10}" text-anchor="end" class="svg-label" style="fill:${isSel ? 'var(--on-surface)' : 'var(--on-surface-variant)'};">${d.label}</text>`;
+        html += `<rect x="${xStart}" y="${y - 1}" width="${w}" height="14" fill="${d.color}" rx="2" />`;
+        html += `<text x="${labelX}" y="${y + 10}" class="svg-label" style="fill:var(--on-surface);">${d.mp < 0 ? '&minus;' + Math.abs(d.mp) : d.mp} °C · ${d.struct}</text>`;
+        html += `</g>`;
+      }
+      svg.innerHTML = html;
+    }
+
+    function selectMpSample(id) {
+      renderMpChart(id);
+      var body = document.getElementById('mp-inspector-body');
+      if (!body) return;
+      for (var i = 0; i < mpData.length; i++) {
+        if (mpData[i].id === id) {
+          body.innerHTML = mpData[i].detail;
+          break;
+        }
+      }
+    }
+
+    function highlightTableRow(propKey) {
+      var btns = ['none', 'mp', 'sol', 'cond'];
+      for (var i = 0; i < btns.length; i++) {
+        var b = document.getElementById('tbl-btn-' + btns[i]);
+        if (b) b.classList.toggle('is-active', btns[i] === propKey);
+      }
+      var rows = document.querySelectorAll('tbody tr[data-row]');
+      for (var j = 0; j < rows.length; j++) {
+        rows[j].classList.toggle('is-highlighted', rows[j].getAttribute('data-row') === propKey);
+      }
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE DIAGNOSTIC FLOWCHART (Section 9.7 - Figure 9.19)
+    // =========================================================================
+    var sampleProfiles = {
+      A: { mp: `−7 °C (BP 59 °C)`, solid: `Poor`, molten: `Poor`, sol: `Likely soluble`, q1: false, q2: true, q3: null, q4: null, q5: null,
+           title: `Simple Molecular Structure`,
+           desc: `Substance A is a liquid at room temperature? Wait: MP is −7 °C and BP is 59 °C, so at 25 °C it is a volatile liquid (Question 1: Yes, or Question 2: Yes—low melting point). Both branches converge directly on Simple Molecular Structure.` },
+      B: { mp: `842 °C (BP 1484 °C)`, solid: `Good`, molten: `Good`, sol: `Insoluble`, q1: false, q2: false, q3: true, q4: null, q5: null,
+           title: `Giant Metallic Structure`,
+           desc: `Substance B is a solid with a high melting point (842 °C) and conducts electricity well in the solid state (Question 3: Yes). Its mobile delocalised electrons point to a Giant Metallic Structure.` },
+      C: { mp: `1670 °C (BP 2230 °C)`, solid: `Poor`, molten: `Poor`, sol: `Insoluble`, q1: false, q2: false, q3: false, q4: false, q5: true,
+           title: `Giant Covalent Structure`,
+           desc: `Substance C is a solid with a very high melting point (1670 °C) and conducts electricity in neither the solid nor the molten state (Questions 3 & 4: No; Question 5: Yes). It has a Giant Covalent Structure.` },
+      D: { mp: `801 °C (BP 1413 °C)`, solid: `Poor`, molten: `Good`, sol: `Insoluble`, q1: false, q2: false, q3: false, q4: true, q5: null,
+           title: `Giant Ionic Structure`,
+           desc: `Substance D has a high melting point (801 °C) and conducts electricity only when molten, not as a solid (Question 3: No; Question 4: Yes). Ions are fixed in the solid lattice and mobile when melted—typical of NaCl.` },
+      P: { mp: `1610 °C`, solid: `Poor`, molten: `Poor (insol.)`, sol: `Insoluble`, q1: false, q2: false, q3: false, q4: false, q5: true,
+           title: `Giant Covalent Structure (e.g. SiO₂)`,
+           desc: `Substance P melts at 1610 °C, is a poor conductor, and is insoluble in CCl₄. It reaches Question 5 (Yes) as a Giant Covalent Structure.` },
+      Q: { mp: `−68 °C`, solid: `Poor`, molten: `Poor`, sol: `Soluble`, q1: true, q2: null, q3: null, q4: null, q5: null,
+           title: `Simple Molecular Structure (Discrete Molecules)`,
+           desc: `Substance Q melts at −68 °C, is a poor conductor under room conditions, and dissolves in CCl₄. Question 1 / 2 immediately identifies it as Simple Molecular.` },
+      R: { mp: `2047 °C`, solid: `Good`, molten: `Good`, sol: `Insoluble`, q1: false, q2: false, q3: true, q4: null, q5: null,
+           title: `Giant Metallic Structure (or Graphite)`,
+           desc: `Substance R melts at 2047 °C, conducts well at room conditions, and is insoluble in CCl₄. Question 3 (Yes) indicates a Giant Metallic Structure (noting the graphite exception).` },
+      X: { mp: `2566 °C`, solid: `Poor`, molten: `Good`, sol: `Insoluble`, q1: false, q2: false, q3: false, q4: true, q5: null,
+           title: `Giant Ionic Structure`,
+           desc: `Substance X (Q14) melts at 2566 °C and conducts electricity when molten but not when solid (Question 4: Yes), indicating it is probably an ionic compound.` },
+      graphite: { mp: `> 3500 °C`, solid: `Good`, molten: `N/A`, sol: `Insoluble`, q1: false, q2: false, q3: true, q4: null, q5: null,
+           title: `Giant Covalent Structure (Graphite Exception)`,
+           desc: `Graphite answers Yes to Question 3 (conducts electricity as a solid), yet its delocalised electrons sit between hexagonal carbon sheets in a Giant Covalent Structure—not a metal!` }
+    };
+
+    var manualStep = 1;
+    var manualAnswers = { q1: null, q2: null, q3: null, q4: null, q5: null };
+
+    function renderFlowchartUI(answers, title, desc) {
+      var keys = ['q1', 'q2', 'q3', 'q4', 'q5'];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var box = document.getElementById('flow-' + k);
+        var badge = document.getElementById('ans-' + k);
+        if (!box || !badge) continue;
+        box.classList.remove('is-active', 'is-passed', 'is-dimmed');
+        if (answers[k] === true) {
+          badge.textContent = 'YES';
+          box.classList.add('is-active');
+        } else if (answers[k] === false) {
+          badge.textContent = 'NO';
+          box.classList.add('is-passed');
+        } else {
+          badge.textContent = '—';
+          box.classList.add('is-dimmed');
+        }
+      }
+      var resTitle = document.getElementById('flow-result-title');
+      var resDesc = document.getElementById('flow-result-desc');
+      if (resTitle) resTitle.innerHTML = title;
+      if (resDesc) resDesc.innerHTML = desc;
+    }
+
+    function loadDiagnosticSample(key) {
+      var manualBox = document.getElementById('manual-controls');
+      var metricsBox = document.getElementById('sample-metrics');
+      if (key === 'manual') {
+        if (manualBox) manualBox.style.display = 'block';
+        if (metricsBox) metricsBox.style.display = 'none';
+        resetManualFlow();
+        return;
+      }
+      if (manualBox) manualBox.style.display = 'none';
+      if (metricsBox) metricsBox.style.display = 'grid';
+
+      var p = sampleProfiles[key];
+      if (!p) return;
+      var elMp = document.getElementById('diag-mp');
+      var elSol = document.getElementById('diag-solid');
+      var elMol = document.getElementById('diag-molten');
+      var elCcl = document.getElementById('diag-sol');
+      if (elMp) elMp.textContent = p.mp;
+      if (elSol) elSol.textContent = p.solid;
+      if (elMol) elMol.textContent = p.molten;
+      if (elCcl) elCcl.innerHTML = p.sol;
+
+      renderFlowchartUI(p, p.title, p.desc);
+    }
+
+    function resetManualFlow() {
+      manualStep = 1;
+      manualAnswers = { q1: null, q2: null, q3: null, q4: null, q5: null };
+      updateManualPrompt();
+      renderFlowchartUI(manualAnswers, `Awaiting Observations…`, `Answer Question 1 on the left to trace Figure 9.19 step by step.`);
+    }
+
+    function updateManualPrompt() {
+      var holder = document.getElementById('manual-buttons');
+      if (!holder) return;
+      var prompts = {
+        1: `Q1: Gas or liquid at room conditions?`,
+        2: `Q2: Low melting point?`,
+        3: `Q3: Conducts when solid?`,
+        4: `Q4: Conducts when molten / aq.?`,
+        5: `Q5: Very high melting point?`
+      };
+      if (manualStep > 5 || manualStep === 0) {
+        holder.innerHTML = `<button type="button" class="btn btn-primary" onclick="resetManualFlow()">Test Another Substance</button>`;
+        return;
+      }
+      holder.innerHTML = `
+        <span style="width:100%; font-weight:600; font-size:0.9375rem;">${prompts[manualStep]}</span>
+        <button type="button" class="btn btn-primary" onclick="answerManual(true)">Yes</button>
+        <button type="button" class="btn" onclick="answerManual(false)">No</button>
+        <button type="button" class="btn" onclick="resetManualFlow()">Reset</button>
+      `;
+    }
+
+    function answerManual(ans) {
+      var key = 'q' + manualStep;
+      manualAnswers[key] = ans;
+
+      if (manualStep === 1 && ans === true) {
+        manualStep = 0;
+        renderFlowchartUI(manualAnswers, `Simple Molecular Structure`, `Gases and liquids under room conditions consist of discrete molecules with weak intermolecular forces.`);
+      } else if (manualStep === 2 && ans === true) {
+        manualStep = 0;
+        renderFlowchartUI(manualAnswers, `Simple Molecular Structure`, `A solid with a low melting point overcomes only weak van der Waals' forces when melted.`);
+      } else if (manualStep === 3 && ans === true) {
+        manualStep = 0;
+        renderFlowchartUI(manualAnswers, `Giant Metallic Structure (or Graphite)`, `Solid-state electrical conduction indicates mobile delocalised electrons—either a metal lattice or graphite.`);
+      } else if (manualStep === 4 && ans === true) {
+        manualStep = 0;
+        renderFlowchartUI(manualAnswers, `Giant Ionic Structure`, `Conducting only when molten or aqueous (not when solid) confirms mobile ions in a giant ionic lattice.`);
+      } else if (manualStep === 5) {
+        manualStep = 0;
+        if (ans === true) {
+          renderFlowchartUI(manualAnswers, `Giant Covalent Structure`, `A non-conducting solid with a very high melting point possesses a continuous giant covalent network.`);
+        } else {
+          renderFlowchartUI(manualAnswers, `Re-check Observations`, `A non-conducting solid without a very high melting point may be a macromolecule or simple molecular solid.`);
+        }
+      } else {
+        manualStep += 1;
+        renderFlowchartUI(manualAnswers, `Step ${manualStep} of 5…`, `Continue answering the remaining tests to isolate the structure.`);
+      }
+      updateManualPrompt();
+    }
+
+    // =========================================================================
+    // 5. PREDICTING COMPOUND PROPERTIES (Section 9.8)
+    // =========================================================================
+    var compoundData = {
+      mgbr: {
+        badge: `CLASS PRACTICE 9.6 (1)`,
+        eq: `<span class="chem">Mg(s) + Br<sub>2</sub>(l) &rarr; MgBr<sub>2</sub>(s)</span>`,
+        mech: `Magnesium (Group II metal) transfers two outer electrons to two bromine atoms (Group VII non-metals), forming <span class="chem">Mg<sup>2+</sup></span> and <span class="chem">Br<sup>&minus;</sup></span> ions held by strong electrostatic ionic bonds.`,
+        struct: `<span class="chem">MgBr<sub>2</sub></span> · Giant Ionic`,
+        mp: `Solid · High MP &amp; BP`,
+        sol: `Soluble in <span class="chem">H<sub>2</sub>O</span>; insol. <span class="chem">CCl<sub>4</sub></span>`,
+        cond: `Molten / aqueous only`
+      },
+      pcl: {
+        badge: `CLASS PRACTICE 9.6 (2)`,
+        eq: `<span class="chem">P<sub>4</sub>(s) + 6Cl<sub>2</sub>(g) &rarr; 4PCl<sub>3</sub>(l)</span>`,
+        mech: `Phosphorus (Group V non-metal) shares electron pairs with chlorine (Group VII non-metal) to form discrete <span class="chem">PCl<sub>3</sub></span> molecules attracted to one another by weak van der Waals' forces.`,
+        struct: `<span class="chem">PCl<sub>3</sub></span> · Simple Molecular`,
+        mp: `Liquid · Low MP &amp; BP`,
+        sol: `Reacts with <span class="chem">H<sub>2</sub>O</span>; sol. <span class="chem">CCl<sub>4</sub></span>`,
+        cond: `Non-conductor (pure liquid)`
+      },
+      nacl: {
+        badge: `SECTION 9.4 REFERENCE`,
+        eq: `<span class="chem">2Na(s) + Cl<sub>2</sub>(g) &rarr; 2NaCl(s)</span>`,
+        mech: `Sodium (Group I metal) loses one electron and chlorine (Group VII non-metal) gains one electron, forming a 6:6 cubic lattice of <span class="chem">Na<sup>+</sup></span> and <span class="chem">Cl<sup>&minus;</sup></span> ions.`,
+        struct: `<span class="chem">NaCl</span> · Giant Ionic`,
+        mp: `Solid · MP <span class="chem">801 °C</span>`,
+        sol: `Soluble in <span class="chem">H<sub>2</sub>O</span>; insol. <span class="chem">CCl<sub>4</sub></span>`,
+        cond: `Molten / aqueous only`
+      },
+      sio2: {
+        badge: `SECTION 9.3 REFERENCE`,
+        eq: `<span class="chem">Si(s) + O<sub>2</sub>(g) &rarr; SiO<sub>2</sub>(s)</span>`,
+        mech: `Silicon (Group IV) and oxygen (Group VI) share electrons in a continuous 3D network of strong covalent bonds with no discrete <span class="chem">SiO<sub>2</sub></span> molecules.`,
+        struct: `<span class="chem">SiO<sub>2</sub></span> · Giant Covalent`,
+        mp: `Solid · Very High (~<span class="chem">1610 °C</span>)`,
+        sol: `Insoluble in any solvent`,
+        cond: `Non-conductor`
+      },
+      h2o: {
+        badge: `SECTION 9.2 REFERENCE`,
+        eq: `<span class="chem">2H<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2H<sub>2</sub>O(l)</span>`,
+        mech: `Hydrogen and oxygen atoms share electrons covalently within discrete <span class="chem">H<sub>2</sub>O</span> molecules, while weak intermolecular forces hold the molecules together as a liquid at room temperature.`,
+        struct: `<span class="chem">H<sub>2</sub>O</span> · Simple Molecular`,
+        mp: `Liquid · MP <span class="chem">0 °C</span> / BP <span class="chem">100 °C</span>`,
+        sol: `Polar solvent itself`,
+        cond: `Non-conductor (pure)`
+      }
+    };
+
+    function selectCompound(key) {
+      var keys = ['mgbr', 'pcl', 'nacl', 'sio2', 'h2o'];
+      for (var i = 0; i < keys.length; i++) {
+        var b = document.getElementById('pred-btn-' + keys[i]);
+        if (b) b.classList.toggle('is-active', keys[i] === key);
+      }
+      var d = compoundData[key];
+      if (!d) return;
+      var map = {
+        'pred-badge': d.badge,
+        'pred-equation': d.eq,
+        'pred-mechanism': d.mech,
+        'pred-struct': d.struct,
+        'pred-mp': d.mp,
+        'pred-sol': d.sol,
+        'pred-cond': d.cond
+      };
+      for (var id in map) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = map[id];
+      }
+    }
+
+    // =========================================================================
+    // 6. CHAPTER 9 PRACTICE QUIZ
+    // =========================================================================
+    var quizQuestions = [
+      {
+        q: `1. Which of the following substances has a giant ionic structure?`,
+        options: [
+          `<span class="chem">SiO<sub>2</sub></span> (silicon dioxide)`,
+          `<span class="chem">NO</span> (nitrogen monoxide)`,
+          `<span class="chem">HgO</span> (mercury(II) oxide)`,
+          `<span class="chem">SO<sub>2</sub></span> (sulphur dioxide)`
+        ],
+        correct: 2,
+        explain: `Correct: <span class="chem">HgO</span> is formed from a metal (<span class="chem">Hg</span>) and a non-metal (<span class="chem">O</span>), giving a giant ionic lattice of <span class="chem">Hg<sup>2+</sup></span> and <span class="chem">O<sup>2&minus;</sup></span> ions. <span class="chem">SiO<sub>2</sub></span> is giant covalent, while <span class="chem">NO</span> and <span class="chem">SO<sub>2</sub></span> are simple molecular.`
+      },
+      {
+        q: `2. Which statement(s) about substances with a giant covalent structure are correct? (1) They have high melting points. (2) They conduct electricity when molten. (3) They dissolve in non-aqueous solvents.`,
+        options: [
+          `(1) only`,
+          `(2) only`,
+          `(1) and (3) only`,
+          `(2) and (3) only`
+        ],
+        correct: 0,
+        explain: `Only (1) is correct. Giant covalent networks have very high melting points, are insoluble in both water and non-aqueous solvents, and do not conduct when molten (no mobile ions; only solid graphite conducts via delocalised electrons).`
+      },
+      {
+        q: `3. Why can graphite conduct electricity whereas diamond cannot, even though both consist purely of carbon (<span class="chem">C</span>)?`,
+        options: [
+          `Graphite contains mobile <span class="chem">C<sup>+</sup></span> ions between its layers`,
+          `Each carbon atom in graphite bonds to 3 others, leaving delocalised electrons free to move along layers`,
+          `Diamond has weak van der Waals' forces that block electron flow`,
+          `Graphite has a giant metallic structure at room temperature`
+        ],
+        correct: 1,
+        explain: `In graphite, each carbon uses only 3 of its 4 outer electrons in covalent bonds, leaving 1 delocalised electron per atom to conduct along the hexagonal layers. In diamond, all 4 outer electrons are locked in covalent bonds.`
+      },
+      {
+        q: `4. Substance X melts at 2566 °C and conducts electricity when molten, but not in the solid state. What is X most likely to be?`,
+        options: [
+          `A giant covalent solid such as quartz (<span class="chem">SiO<sub>2</sub></span>)`,
+          `A high-melting metal`,
+          `An ionic compound`,
+          `A simple molecular solid with strong intermolecular forces`
+        ],
+        correct: 2,
+        explain: `Conducting when molten—but not when solid—alongside a very high melting point (2566 °C) indicates ions that are fixed in a solid giant ionic lattice and become mobile upon melting.`
+      }
+    ];
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+      var html = '';
+      for (var i = 0; i < quizQuestions.length; i++) {
+        var item = quizQuestions[i];
+        html += `<article class="quiz-card">`;
+        html += `<div style="margin-bottom:var(--space-sm);"><span class="index-num">Q0${i + 1}</span></div>`;
+        html += `<div style="font-weight:600; font-size:1rem;">${item.q}</div>`;
+        html += `<div class="quiz-options">`;
+        for (var j = 0; j < item.options.length; j++) {
+          html += `<button type="button" class="btn quiz-opt" id="q-${i}-opt-${j}" onclick="answerQuiz(${i}, ${j})">${item.options[j]}</button>`;
+        }
+        html += `</div>`;
+        html += `<div class="quiz-feedback" id="q-${i}-fb"></div>`;
+        html += `</article>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      var item = quizQuestions[qIdx];
+      if (!item) return;
+      for (var j = 0; j < item.options.length; j++) {
+        var btn = document.getElementById('q-' + qIdx + '-opt-' + j);
+        if (!btn) continue;
+        btn.classList.remove('is-correct', 'is-wrong');
+        if (j === item.correct) btn.classList.add('is-correct');
+        else if (j === optIdx) btn.classList.add('is-wrong');
+      }
+      var fb = document.getElementById('q-' + qIdx + '-fb');
+      if (fb) {
+        fb.innerHTML = item.explain;
+        fb.classList.add('is-visible');
+      }
+    }
+
+    // Initialise all interactive components on load
+    document.addEventListener('DOMContentLoaded', function() {
+      setMolecularState('solid');
+      setCovalentForm('diamond');
+      setIonicMode('nacl');
+      setMetallicMode('rest');
+      renderMpChart('D');
+      loadDiagnosticSample('A');
+      selectCompound('mgbr');
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
+Displaying DSE_Chemistry_Chapter_9.html.
